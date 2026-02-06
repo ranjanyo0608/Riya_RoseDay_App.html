@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Riya | RoseDay App</title>
+
+<style>
+:root{
+  --bg:#0b0f1a;
+  --card:#111827;
+  --accent:#ff4d6d;
+  --text:#e5e7eb;
+}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:linear-gradient(135deg,#ff758c,#ff7eb3);
+  font-family: 'Segoe UI', sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+#app{
+  width:95%;
+  max-width:1000px;
+  background:var(--card);
+  color:var(--text);
+  border-radius:20px;
+  box-shadow:0 0 80px rgba(0,0,0,.6);
+  overflow:hidden;
+}
+
+/* HEADER */
+.header{
+  padding:25px;
+  text-align:center;
+  background:#020617;
+}
+.header h1{
+  margin:0;
+  font-size:42px;
+  letter-spacing:4px;
+  color:var(--accent);
+}
+.header p{
+  opacity:.85;
+}
+
+/* MAIN */
+.main{
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  gap:20px;
+  padding:25px;
+}
+
+/* PANELS */
+.panel{
+  background:#020617;
+  border-radius:16px;
+  padding:20px;
+}
+
+/* TERMINAL */
+#terminal{
+  font-family: Consolas, monospace;
+  font-size:14px;
+  white-space:pre-line;
+  color:#00ff9c;
+  min-height:260px;
+}
+
+/* STATUS */
+.status{
+  font-size:14px;
+  opacity:.85;
+  margin-bottom:10px;
+}
+
+/* BUTTONS */
+button{
+  padding:12px 26px;
+  border:none;
+  border-radius:30px;
+  background:var(--accent);
+  color:white;
+  cursor:pointer;
+  font-size:14px;
+  margin-top:15px;
+}
+button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+/* ROSE */
+.rose{
+  font-size:80px;
+  text-align:center;
+  animation:bloom 2s infinite;
+}
+@keyframes bloom{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.25)}
+}
+
+/* FINAL */
+.final{
+  text-align:center;
+  font-size:22px;
+  line-height:1.6;
+}
+.final strong{
+  color:white;
+  font-size:24px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div id="app">
+  <div class="header">
+    <h1>RIYA ❤️</h1>
+    <p>RoseDay Application | Built with Logic & Love</p>
+  </div>
+
+  <div class="main">
+    <div class="panel">
+      <div class="status" id="status">State: INITIALIZED</div>
+      <div id="terminal"></div>
+      <button id="runBtn">▶ Run Love Program</button>
+    </div>
+
+    <div class="panel" id="outputPanel">
+      <div id="output"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* =========================
+   MODEL
+========================= */
+const Model = {
+  state: "INIT",
+  roseOwner: "Riya",
+  accepted: false
+};
+
+/* =========================
+   VIEW
+========================= */
+const View = {
+  terminal: document.getElementById("terminal"),
+  output: document.getElementById("output"),
+  status: document.getElementById("status"),
+  button: document.getElementById("runBtn"),
+
+  log(text){
+    this.terminal.innerHTML += text + "\n";
+  },
+
+  setStatus(text){
+    this.status.textContent = "State: " + text;
+  },
+
+  renderAccept(){
+    this.output.innerHTML = `
+      <div style="text-align:center">
+        <div class="rose">🌹</div>
+        <button onclick="Controller.acceptRose()">Accept My Rose</button>
+      </div>
+    `;
+  },
+
+  renderFinal(){
+    this.output.innerHTML = `
+      <div class="final">
+        <strong>Riya</strong>,<br><br>
+        Among a garden full of roses,<br>
+        you’re the one my heart chose —<br>
+        <strong>my wifey</strong> 🌹❤️
+      </div>
+    `;
+  }
+};
+
+/* =========================
+   CONTROLLER
+========================= */
+const Controller = {
+  start(){
+    Model.state = "RUNNING";
+    View.setStatus("RUNNING");
+    View.button.disabled = true;
+
+    const steps = [
+      "Booting LoveEngine v1.0...",
+      "Checking emotional compatibility...",
+      "Input detected: Riya",
+      "Validation passed ✔",
+      "Assigning rose 🌹...",
+      "Awaiting acceptance..."
+    ];
+
+    let i = 0;
+    const interval = setInterval(()=>{
+      View.log(steps[i]);
+      i++;
+      if(i === steps.length){
+        clearInterval(interval);
+        Model.state = "AWAITING_RESPONSE";
+        View.setStatus("AWAITING_RESPONSE");
+        View.renderAccept();
+      }
+    }, 600);
+  },
+
+  acceptRose(){
+    Model.accepted = true;
+    Model.state = "COMPLETED";
+    View.setStatus("COMPLETED");
+    View.renderFinal();
+  }
+};
+
+/* INIT */
+View.log("Application initialized.");
+document.getElementById("runBtn").addEventListener("click", ()=>Controller.start());
+</script>
+
+</body>
+</html>
